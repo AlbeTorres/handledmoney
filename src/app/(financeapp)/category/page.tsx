@@ -1,8 +1,8 @@
 import CategoryAction from '@/app/(financeapp)/category/components/CategoryAction'
-import { CategoryContent } from '@/app/(financeapp)/category/components/CategoryContent'
 import { EmptyState } from '@/components/shared/EmptyState'
 import { getCategoriesByUserAction } from '@/data-access/get-categories'
 import { getTranslations } from 'next-intl/server'
+import { CategoryList } from './components/category-list'
 
 interface CategoryPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
@@ -36,12 +36,7 @@ export default async function CategoryPage({ searchParams }: CategoryPageProps) 
   return (
     <div className='px-8 py-10 my-5 flex flex-col gap-y-10 container'>
       <CategoryAction />
-      <CategoryContent
-        sort={sort}
-        search={search}
-        categories={categories}
-        activeType={activeType}
-      />
+      <CategoryList sort={sort} search={search} categories={categories} activeType={activeType} />
     </div>
   )
 }
