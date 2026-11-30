@@ -121,16 +121,20 @@ function DataTableContent({
       ),
     },
     {
-      id: 'date',
-      header: t('table.header_date'),
+      id: 'account',
+      header: t('table.header_account'),
       width: 'minmax(0, 1.1fr)',
       cell: row => (
         <div className='min-w-0'>
-          <div className='truncate' title={fmtDate(row.date)}>
-            {fmtDate(row.date)}
-          </div>
+          <span className='block truncate' title={row.accountName ?? undefined}>
+            {row.accountName}
+          </span>
           <div className='mt-1 min-w-0 @min-[39.5rem]:hidden'>
-            <CategoryColumn categoryName={row.categoryName} />
+            <CategoryColumn
+              categoryName={row.categoryName}
+              icon={row.categoryIcon}
+              categoryColor={row.categoryColor}
+            />
           </div>
         </div>
       ),
@@ -142,35 +146,19 @@ function DataTableContent({
       width: 'minmax(0, .8fr)',
       cell: renderType,
     },
-    {
-      id: 'amount',
-      header: t('table.header_amount'),
-      width: 'minmax(5rem, 1fr)',
-      align: 'right',
-      cell: row => (
-        <div className='min-w-0'>
-          <div className='break-all font-medium tabular-nums'>{row.amount}</div>
-          <div className='mt-1 flex justify-end @min-[39.5rem]:hidden'>{renderType(row)}</div>
-        </div>
-      ),
-    },
-    {
-      id: 'account',
-      header: t('table.header_account'),
-      visibility: 'medium',
-      width: 'minmax(0, 1.1fr)',
-      cell: row => (
-        <span className='block truncate' title={row.accountName ?? undefined}>
-          {row.accountName}
-        </span>
-      ),
-    },
+
     {
       id: 'category',
       header: t('table.header_category'),
       visibility: 'medium',
       width: 'minmax(0, 1.2fr)',
-      cell: row => <CategoryColumn categoryName={row.categoryName} />,
+      cell: row => (
+        <CategoryColumn
+          categoryName={row.categoryName}
+          icon={row.categoryIcon}
+          categoryColor={row.categoryColor}
+        />
+      ),
     },
     {
       id: 'notes',
@@ -181,6 +169,18 @@ function DataTableContent({
         <span className='block truncate' title={row.notes ?? undefined}>
           {row.notes}
         </span>
+      ),
+    },
+    {
+      id: 'amount',
+      header: t('table.header_amount'),
+      width: 'minmax(5rem, 1fr)',
+      align: 'right',
+      cell: row => (
+        <div className='min-w-0'>
+          <div className='break-all font-medium tabular-nums'>{row.amount}</div>
+          <div className='mt-1 flex justify-end @min-[39.5rem]:hidden'>{renderType(row)}</div>
+        </div>
       ),
     },
     {
@@ -197,7 +197,9 @@ function DataTableContent({
   ]
 
   const groups: GroupedTableGroup<Transaction>[] = []
+
   const sort = searchParams.get('sort')
+
   if (data.length && sort && sort !== 'date') {
     // Do not reorder server results when sorting by amount or creation date.
     groups.push({ id: 'all', title: '', rows: data, hideHeader: true })

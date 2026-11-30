@@ -33,6 +33,8 @@ export interface Transaction {
   deletedAt: Date | null
   accountName: string
   categoryName: string | undefined
+  categoryIcon?: string | null
+  categoryColor?: string | null
 }
 export interface CSVTransaction {
   amount: number

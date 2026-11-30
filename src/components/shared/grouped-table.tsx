@@ -58,7 +58,7 @@ function tracks<T>(columns: readonly GroupedTableColumn<T>[], level: number) {
 
 function cellClass<T>(column: GroupedTableColumn<T>) {
   return [
-    'min-w-0',
+    'min-w-0 ',
     visibilityClasses[column.visibility ?? 'always'],
     column.align === 'right' ? 'text-right tabular-nums' : 'text-left',
   ].join(' ')
@@ -89,7 +89,7 @@ function GroupSection<T>({
             aria-expanded={open}
             aria-controls={`${id}-rows`}
             onClick={() => setOpen(previous => !previous)}
-            className='flex w-full min-w-0 items-center gap-2 rounded-lg bg-muted px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+            className='flex w-full min-w-0 items-center gap-2 rounded-lg bg-primary px-3 py-2.5 text-left text-sm font-medium text-primary-foreground hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
           >
             <svg
               aria-hidden='true'
@@ -159,7 +159,7 @@ export function GroupedTable<T>({
   return (
     <div className={`@container w-full min-w-0 ${className}`} style={style}>
       <div className='min-w-0 space-y-3 rounded-xl border border-border bg-card p-2 text-card-foreground'>
-        <div className={`${gridClass} py-2 text-xs font-medium text-muted-foreground`}>
+        <div className={`${gridClass} py-2 text-base font-medium text-muted-foreground`}>
           {columns.map(column => (
             <div key={column.id} className={cellClass(column)}>
               {column.header}

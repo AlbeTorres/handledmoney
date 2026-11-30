@@ -106,5 +106,7 @@ function parseTransaction(transaction: TransactionResponse): Transaction {
     deletedAt: transaction.deletedAt,
     accountName: transaction.account.name,
     categoryName: transaction.category?.name,
+    categoryIcon: transaction.category?.icon,
+    categoryColor: transaction.category?.color,
   }
 }
